@@ -80,7 +80,7 @@ dialog video{width:100%;aspect-ratio:16/9;background:#063d6b}
 </style>
 </head>
 <body>
-<div id="gate"><form><img class="lg" src="img/logo.png" alt="喵星人AI遊戲國"><img class="ct" src="img/CatStar.svg" alt=""><h1>星喵程式教室</h1><label for="pw">請輸入今天的密碼</label>
+<div id="gate"><form><img class="lg" src="img/logo.png" alt="喵星人AI遊戲國"><img class="ct" src="img/CatStar.svg" alt=""><h1>星喵程式教室</h1><label for="pw">請輸入密碼</label>
 <input id="pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="er" autofocus><p class="er" id="er" role="alert"></p><button class="btn">進入教室</button><noscript>請開啟瀏覽器的 JavaScript。</noscript></form></div>
 <header><div class="in"><a href="#hero"><img src="img/logo.png" alt="喵星人AI遊戲國"></a><nav aria-label="網站選單"><a href="#start" class="h">入門影片</a><a href="#basic" class="h">基礎專題</a><a href="#advanced">進階專題</a><a href="#how" class="h">打開作品</a><a href="#adult" class="h">給大人</a><a href="https://scratchjr.atax1022.workers.dev" target="_blank" rel="noopener">開始玩</a></nav></div></header>
 <main>
@@ -129,7 +129,7 @@ const go=()=>{if(locked())return;const h=location.hash.slice(1);if(h.startsWith(
 const day=()=>new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,''),root=document.documentElement,pw=$('#pw'),er=$('#er');let ok='';try{ok=localStorage.getItem('classday')||''}catch{}
 function locked(){return root.classList.contains('lock')}
 const check=()=>{const need=ok!=day();if(need==locked())return;if(need&&d.open)d.close();root.classList.toggle('lock',need);if(need){pw.value='';pw.focus()}else go()};
-$('#gate form').onsubmit=e=>{e.preventDefault();const t=pw.value.normalize('NFKC').replace(/\s/g,'').toLowerCase(),n=day();if(t=='jrgo'+n){ok=n;try{localStorage.setItem('classday',n)}catch{}er.textContent='';pw.blur();pw.removeAttribute('aria-invalid');scrollTo(0,0);check()}else{er.textContent=t?'密碼不對，請輸入今天的密碼。':'請先輸入密碼。';pw.setAttribute('aria-invalid',true);pw.select()}};
+$('#gate form').onsubmit=e=>{e.preventDefault();const t=pw.value.normalize('NFKC').replace(/\s/g,'').toLowerCase(),n=day();if(t=='jrgo'+n){ok=n;try{localStorage.setItem('classday',n)}catch{}er.textContent='';pw.blur();pw.removeAttribute('aria-invalid');scrollTo(0,0);check()}else{er.textContent=t?'密碼錯誤':'請輸入密碼';pw.setAttribute('aria-invalid',true);pw.select()}};
 pw.oninput=()=>{er.textContent='';pw.removeAttribute('aria-invalid')};
 document.addEventListener('visibilitychange',check);addEventListener('pageshow',check);setInterval(check,3e4);check();
 }</script>
