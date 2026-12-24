@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="lock">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -69,11 +69,19 @@ dialog video{width:100%;aspect-ratio:16/9;background:#063d6b}
 .db h3{font-size:21px;color:var(--deep);margin-bottom:8px}.db ul.do{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}.db ul.do li{background:#eaf7e6;color:#245c1f;border-radius:12px;padding:6px 14px}
 .who{margin:12px 0 5px}.code{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}.code span{color:#fff;border-radius:9px;padding:4px 10px;font-size:15px;line-height:1.5}.code b{font-weight:400;background:rgba(255,255,255,.95);color:#1c2b36;border-radius:6px;padding:0 6px;margin-left:5px}
 .c0{background:#8a6500}.c1{background:#1b66b8}.c2{background:#a03aa0}.c3{background:#2b7a2f}.c4{background:#b34d00}.c5{background:#c01c1c}.c6{background:#0b6f7c}
+#gate{display:none;min-height:100dvh;background:var(--blue);padding:24px 16px;place-items:center}
+.lock #gate{display:grid}.lock header,.lock main,.lock footer,.lock dialog{display:none}
+#gate form{width:min(440px,100%);background:#fff;border-radius:28px;box-shadow:0 12px 0 var(--deep);padding:26px clamp(20px,6vw,36px) 32px;display:grid;gap:14px;justify-items:center;text-align:center}
+#gate .lg{height:46px;width:auto}#gate .ct{width:150px}#gate h1{font-size:30px;color:var(--deep)}#gate label{color:var(--soft)}
+#gate input{width:100%;min-height:58px;border:3px solid var(--deep);border-radius:16px;padding:8px 14px;font:inherit;font-size:24px;text-align:center;color:var(--ink);background:#fff}#gate input[aria-invalid=true]{border-color:#c01c1c}
+#gate .btn{width:100%}#gate .er{color:#c01c1c;min-height:1.65em}@media(max-height:620px){#gate .ct,#gate .lg{display:none}#gate form{padding-block:14px 20px;gap:8px}#gate h1{font-size:24px}}
 @media(max-width:820px){#hero .in,.two,.steps{grid-template-columns:minmax(0,1fr)}.pic .cat{left:-3%}header nav a.h{display:none}.tabs{gap:6px}.tabs button{padding:12px 4px 13px;border-radius:18px 18px 0 0}.tabs small{font-size:14px}.grid{gap:20px 14px}header img{height:38px}dialog{border-radius:0;height:100dvh;width:100vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div id="gate"><form><img class="lg" src="img/logo.png" alt="喵星人AI遊戲國"><img class="ct" src="img/CatStar.svg" alt=""><h1>星喵程式教室</h1><label for="pw">請輸入今天的密碼</label>
+<input id="pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="er" autofocus><p class="er" id="er" role="alert"></p><button class="btn">進入教室</button><noscript>請開啟瀏覽器的 JavaScript。</noscript></form></div>
 <header><div class="in"><a href="#hero"><img src="img/logo.png" alt="喵星人AI遊戲國"></a><nav aria-label="網站選單"><a href="#start" class="h">入門影片</a><a href="#basic" class="h">基礎專題</a><a href="#advanced">進階專題</a><a href="#how" class="h">打開作品</a><a href="#adult" class="h">給大人</a><a href="https://scratchjr.atax1022.workers.dev" target="_blank" rel="noopener">開始玩</a></nav></div></header>
 <main>
 <section id="hero" class="band"><div class="in">
@@ -117,7 +125,13 @@ $('#db').innerHTML=`<div class="row">${p.sjr?`<a class="btn" href="sjr/${p.id}.s
 if(!d.open)d.showModal();d.scrollTop=0;if(location.hash!='#p/'+id)history.replaceState(null,'','#p/'+id)};
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]'),f=e.target.closest('[data-f]');if(o)open(o.dataset.open);if(f){G[tab].c=+f.dataset.f;draw(tab);$(`#p-${tab} [data-f="${f.dataset.f}"]`).focus()}const b=e.target.closest('[role=tab]');if(b){pick(b.id.slice(2));history.replaceState(null,'','#'+tab)}const a=e.target.closest('a[href^="#"]');if(a&&a.hash==location.hash)go()});
 $('#x').onclick=()=>d.close();d.onclick=e=>{if(e.target==d)d.close()};d.onclose=()=>{v.pause();history.replaceState(null,'','#'+tab)};
-const go=()=>{const h=location.hash.slice(1);if(h.startsWith('p/')){const p=by[h.slice(2)];if(p)pick(!p.no?'start':p.grade=='進階'?'advanced':'basic');open(h.slice(2))}else if(T.includes(h)){if(d.open)d.close();pick(h);$('#work').scrollIntoView()}};addEventListener('hashchange',go);go();
+const go=()=>{if(locked())return;const h=location.hash.slice(1);if(h.startsWith('p/')){const p=by[h.slice(2)];if(p)pick(!p.no?'start':p.grade=='進階'?'advanced':'basic');open(h.slice(2))}else if(T.includes(h)){if(d.open)d.close();pick(h);$('#work').scrollIntoView()}};addEventListener('hashchange',go);
+const day=()=>new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,''),root=document.documentElement,pw=$('#pw'),er=$('#er');let ok='';try{ok=localStorage.getItem('classday')||''}catch{}
+function locked(){return root.classList.contains('lock')}
+const check=()=>{const need=ok!=day();if(need==locked())return;if(need&&d.open)d.close();root.classList.toggle('lock',need);if(need){pw.value='';pw.focus()}else go()};
+$('#gate form').onsubmit=e=>{e.preventDefault();const t=pw.value.normalize('NFKC').replace(/\s/g,'').toLowerCase(),n=day();if(t=='jrgo'+n){ok=n;try{localStorage.setItem('classday',n)}catch{}er.textContent='';pw.blur();pw.removeAttribute('aria-invalid');scrollTo(0,0);check()}else{er.textContent=t?'密碼不對，請輸入今天的密碼。':'請先輸入密碼。';pw.setAttribute('aria-invalid',true);pw.select()}};
+pw.oninput=()=>{er.textContent='';pw.removeAttribute('aria-invalid')};
+document.addEventListener('visibilitychange',check);addEventListener('pageshow',check);setInterval(check,3e4);check();
 }</script>
 </body>
 </html>
